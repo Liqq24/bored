@@ -1,0 +1,12 @@
+{
+  "name": "Bored",
+  "short_name": "Bored",
+  "description": "One tiny game after another, until you're not bored.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffc72e",
+  "theme_color": "#ffc72e",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
