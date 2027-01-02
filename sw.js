@@ -1,5 +1,5 @@
 // Keeps a copy of the app on the phone, so it opens without internet.
-const NAME = 'bored-1', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.png'];
+const NAME = 'bored-2', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.png', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(all => Promise.all(all.filter(k => k.startsWith('bored-') && k !== NAME).map(k => caches.delete(k))))   // never touches Cenovka's files

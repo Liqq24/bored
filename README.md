@@ -2,7 +2,7 @@
 
 One tiny game after another, until you're not bored.
 
-Bored is a small web app for commutes, queues and other dull moments. Open it and a random minigame starts straight away. When you lose, the next one begins. It runs in the browser, can be added to the Home Screen, and works offline after the first use. There is no account and nothing to install from the App Store.
+Bored is a small web app for iPhone and Android, made for commutes, queues and other dull moments. Open it and a random minigame starts straight away. When you lose, the next one begins. It runs in the browser, can be added to the Home Screen, and works offline after the first use. There is no account and nothing to download from the App Store or Google Play.
 
 ## What it does
 
@@ -29,6 +29,14 @@ Bored is a small web app for commutes, queues and other dull moments. Open it an
 2. Tap **Share → Add to Home Screen**.
 3. Open it once from the new icon while online. After that, it also works offline.
 
+## Put it on your Android phone
+
+1. Open the app's address in Chrome: https://liqq24.github.io/bored/
+2. Tap the **pause button**, then **Install Bored on this phone**. If that button isn't there, open Chrome's menu (**⋮**) and choose **Add to Home screen**, then **Install**.
+3. Open it once from the new icon while online. After that, it also works offline.
+
+The back gesture pauses the game. Going back again from the pause screen leaves the app.
+
 On a computer, it can be played with the mouse, or with the arrow keys and the space bar in many of the games.
 
 ## Files
@@ -38,7 +46,7 @@ On a computer, it can be played with the mouse, or with the arrow keys and the s
 | `index.html` | The whole app: pages, styles, code and all the games |
 | `sw.js` | Saves the app for offline use |
 | `manifest.webmanifest` | Name, colours and icon for the Home Screen |
-| `icon.png` | App icon |
+| `icon.png`, `icon-192.png` | App icon in two sizes |
 
 There is no build step and no server code. The version number is at the bottom of the pause screen.
 

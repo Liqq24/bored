@@ -6,16 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="description" content="One tiny game after another, until you're not bored.">
 <meta name="theme-color" content="#ffc72e">
+<meta name="color-scheme" content="only light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bored">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="icon-192.png">
 <style>
 :root{--bg:#ffc72e;--ink:#1c1a2b;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{background:var(--bg);color:var(--ink);font:800 17px/1.25 ui-rounded,"SF Pro Rounded",Nunito,"Arial Rounded MT Bold",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -46,8 +48,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 .go{display:block;width:100%;min-height:62px;border-radius:18px;background:var(--ink);color:var(--bg);font-size:23px;font-weight:900;margin-top:18px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .two button{min-height:52px;border-radius:16px;border:3px solid var(--ink)}
+.add{display:block;width:100%;min-height:52px;border-radius:16px;border:3px solid var(--ink);margin-top:10px}
 #list{list-style:none;padding:0}
-#list li{display:flex;align-items:center;gap:12px;border-top:2px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+#list li{display:flex;align-items:center;gap:12px;border-top:2px solid;border-top:2px solid color-mix(in srgb,var(--ink) 22%,transparent)}
 #list button{flex:1;min-width:0;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
 #list button span{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
 #list li.no button{opacity:.45}
@@ -67,6 +70,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
     <h1>Paused</h1>
     <button class="go" id="resume">Keep playing</button>
     <div class="two"><button id="skip">Skip this one</button><button id="snd"></button></div>
+    <button class="add" id="add" hidden>Install Bored on this phone</button>
     <h2>Your best scores</h2>
     <p id="sum"></p>
     <ul id="list"></ul>
@@ -84,7 +88,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
      move(dx,dy,x,y) finger dragged  swipe(dir)   'l' 'r' 'u' 'd'
      at()       [x,y] of the player, lets the "Lights out" twist follow it
    Helpers: pt() scores, die(x,y,why) ends it, clock(s) starts a countdown.        */
-const VERSION = 1, W = 360;
+const VERSION = 2, W = 360;
 let H = 600, bg, ink, A, B, c, T = 0;
 const I = { d: false, x: 0, y: 0 };
 const GAMES = [], $ = id => document.getElementById(id);
@@ -340,6 +344,18 @@ function resume() { if (!paused) return; $('sheet').hidden = true; paused = fals
 $('pause').onclick = pause; $('resume').onclick = resume; $('ver').textContent = VERSION;
 $('skip').onclick = () => { start(choose()); save(); resume(); };
 $('snd').onclick = () => { S.snd = !S.snd; save(); $('snd').textContent = S.snd ? 'Sound: on' : 'Sound: off'; beep(660, .15); };
+// ---- Android only: the back gesture pauses first and leaves the app second, and Chrome's install button
+const ANDROID = /Android/i.test(navigator.userAgent);
+let guard = false;
+function arm() { if (ANDROID && !guard && !paused) { guard = true; history.pushState({ game: 1 }, ''); } }
+if (ANDROID) {
+  for (const n of ['pointerup', 'click']) document.addEventListener(n, () => setTimeout(arm));      // Chrome only counts steps made after a touch
+  addEventListener('popstate', () => { guard = false; pause(); });
+}
+let ask = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('add').hidden = false; });
+addEventListener('appinstalled', () => { ask = null; $('add').hidden = true; });
+$('add').onclick = async () => { if (!ask) return; const e = ask; ask = null; $('add').hidden = true; try { await e.prompt(); } catch (x) {} };
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 </script>
 <script>
